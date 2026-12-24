@@ -1,0 +1,17 @@
+state,region,tier,primary_city
+Maharashtra,West,Tier 1,Mumbai
+Gujarat,West,Tier 1,Ahmedabad
+Rajasthan,West,Tier 2,Jaipur
+Madhya Pradesh,Central,Tier 2,Bhopal
+Uttar Pradesh,North,Tier 2,Lucknow
+Delhi,North,Tier 1,New Delhi
+Punjab,North,Tier 2,Chandigarh
+Haryana,North,Tier 1,Gurugram
+Karnataka,South,Tier 1,Bengaluru
+Tamil Nadu,South,Tier 1,Chennai
+Telangana,South,Tier 1,Hyderabad
+Kerala,South,Tier 2,Kochi
+West Bengal,East,Tier 1,Kolkata
+Odisha,East,Tier 2,Bhubaneswar
+Bihar,East,Tier 3,Patna
+Assam,East,Tier 3,Guwahati

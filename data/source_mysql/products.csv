@@ -1,0 +1,76 @@
+product_id,product_name,category,sub_category,unit_price,unit_cost,weight_kg
+SKU-0001,Audio Series 1,Electronics,Audio,11489.0,8546.53,3.89
+SKU-0002,Audio Series 2,Electronics,Audio,10469.0,7426.89,4.4
+SKU-0003,Audio Series 3,Electronics,Audio,11319.0,8813.05,0.75
+SKU-0004,Audio Series 4,Electronics,Audio,7189.0,5298.87,4.19
+SKU-0005,Audio Series 5,Electronics,Audio,9759.0,7634.23,2.11
+SKU-0006,Wearables Series 1,Electronics,Wearables,4219.0,3187.28,0.47
+SKU-0007,Wearables Series 2,Electronics,Wearables,12209.0,9317.5,3.46
+SKU-0008,Wearables Series 3,Electronics,Wearables,5919.0,4717.86,4.04
+SKU-0009,Wearables Series 4,Electronics,Wearables,11549.0,8309.09,2.21
+SKU-0010,Wearables Series 5,Electronics,Wearables,1779.0,1272.75,3.14
+SKU-0011,Accessories Series 1,Electronics,Accessories,11109.0,8851.11,1.6
+SKU-0012,Accessories Series 2,Electronics,Accessories,6129.0,4578.09,1.01
+SKU-0013,Accessories Series 3,Electronics,Accessories,2929.0,2189.63,1.18
+SKU-0014,Accessories Series 4,Electronics,Accessories,10109.0,7518.22,3.78
+SKU-0015,Accessories Series 5,Electronics,Accessories,10509.0,7684.57,3.78
+SKU-0016,Menswear Series 1,Fashion,Menswear,3509.0,1664.13,1.44
+SKU-0017,Menswear Series 2,Fashion,Menswear,3069.0,1349.03,1.06
+SKU-0018,Menswear Series 3,Fashion,Menswear,679.0,359.99,3.06
+SKU-0019,Menswear Series 4,Fashion,Menswear,3149.0,1666.77,2.17
+SKU-0020,Menswear Series 5,Fashion,Menswear,2669.0,1173.22,0.69
+SKU-0021,Womenswear Series 1,Fashion,Womenswear,3019.0,1467.09,2.63
+SKU-0022,Womenswear Series 2,Fashion,Womenswear,3369.0,1714.35,2.58
+SKU-0023,Womenswear Series 3,Fashion,Womenswear,2639.0,1220.68,0.33
+SKU-0024,Womenswear Series 4,Fashion,Womenswear,2199.0,989.64,1.96
+SKU-0025,Womenswear Series 5,Fashion,Womenswear,3679.0,1665.67,0.45
+SKU-0026,Footwear Series 1,Fashion,Footwear,1649.0,760.36,3.05
+SKU-0027,Footwear Series 2,Fashion,Footwear,2629.0,1392.7,3.06
+SKU-0028,Footwear Series 3,Fashion,Footwear,2089.0,1115.45,0.92
+SKU-0029,Footwear Series 4,Fashion,Footwear,729.0,315.37,3.31
+SKU-0030,Footwear Series 5,Fashion,Footwear,2289.0,1013.06,2.35
+SKU-0031,Appliances Series 1,Home & Kitchen,Appliances,1969.0,1137.07,2.12
+SKU-0032,Appliances Series 2,Home & Kitchen,Appliances,3729.0,1947.33,2.91
+SKU-0033,Appliances Series 3,Home & Kitchen,Appliances,3589.0,1766.76,0.71
+SKU-0034,Appliances Series 4,Home & Kitchen,Appliances,8209.0,4984.52,3.21
+SKU-0035,Appliances Series 5,Home & Kitchen,Appliances,2849.0,1754.09,3.55
+SKU-0036,Cookware Series 1,Home & Kitchen,Cookware,6319.0,3430.65,1.37
+SKU-0037,Cookware Series 2,Home & Kitchen,Cookware,1539.0,933.19,2.16
+SKU-0038,Cookware Series 3,Home & Kitchen,Cookware,2359.0,1233.37,2.69
+SKU-0039,Cookware Series 4,Home & Kitchen,Cookware,2159.0,1295.24,3.46
+SKU-0040,Cookware Series 5,Home & Kitchen,Cookware,6339.0,3426.19,2.9
+SKU-0041,Decor Series 1,Home & Kitchen,Decor,5299.0,3025.62,0.56
+SKU-0042,Decor Series 2,Home & Kitchen,Decor,3999.0,1942.82,2.32
+SKU-0043,Decor Series 3,Home & Kitchen,Decor,3339.0,1670.28,0.64
+SKU-0044,Decor Series 4,Home & Kitchen,Decor,5319.0,2680.15,4.18
+SKU-0045,Decor Series 5,Home & Kitchen,Decor,5269.0,2784.99,2.74
+SKU-0046,Skincare Series 1,Beauty & Care,Skincare,399.0,189.37,2.27
+SKU-0047,Skincare Series 2,Beauty & Care,Skincare,1949.0,703.11,2.29
+SKU-0048,Skincare Series 3,Beauty & Care,Skincare,1359.0,641.34,2.66
+SKU-0049,Skincare Series 4,Beauty & Care,Skincare,1319.0,507.43,1.63
+SKU-0050,Skincare Series 5,Beauty & Care,Skincare,1419.0,577.62,0.29
+SKU-0051,Haircare Series 1,Beauty & Care,Haircare,2039.0,951.2,0.8
+SKU-0052,Haircare Series 2,Beauty & Care,Haircare,1489.0,542.17,3.09
+SKU-0053,Haircare Series 3,Beauty & Care,Haircare,929.0,404.79,3.33
+SKU-0054,Haircare Series 4,Beauty & Care,Haircare,1929.0,702.17,4.14
+SKU-0055,Haircare Series 5,Beauty & Care,Haircare,819.0,290.63,2.59
+SKU-0056,Wellness Series 1,Beauty & Care,Wellness,1109.0,507.78,3.68
+SKU-0057,Wellness Series 2,Beauty & Care,Wellness,999.0,473.4,1.45
+SKU-0058,Wellness Series 3,Beauty & Care,Wellness,1409.0,540.04,4.22
+SKU-0059,Wellness Series 4,Beauty & Care,Wellness,689.0,245.17,2.07
+SKU-0060,Wellness Series 5,Beauty & Care,Wellness,2379.0,1108.42,3.42
+SKU-0061,Snacks Series 1,Grocery & Staples,Snacks,1359.0,1016.91,2.43
+SKU-0062,Snacks Series 2,Grocery & Staples,Snacks,609.0,447.57,3.05
+SKU-0063,Snacks Series 3,Grocery & Staples,Snacks,689.0,455.01,3.41
+SKU-0064,Snacks Series 4,Grocery & Staples,Snacks,539.0,405.89,1.24
+SKU-0065,Snacks Series 5,Grocery & Staples,Snacks,359.0,266.17,0.86
+SKU-0066,Beverages Series 1,Grocery & Staples,Beverages,429.0,307.13,3.96
+SKU-0067,Beverages Series 2,Grocery & Staples,Beverages,459.0,314.02,3.54
+SKU-0068,Beverages Series 3,Grocery & Staples,Beverages,1459.0,1028.71,0.82
+SKU-0069,Beverages Series 4,Grocery & Staples,Beverages,219.0,147.88,0.77
+SKU-0070,Beverages Series 5,Grocery & Staples,Beverages,1079.0,715.81,2.38
+SKU-0071,Organic Series 1,Grocery & Staples,Organic,1099.0,784.6,1.06
+SKU-0072,Organic Series 2,Grocery & Staples,Organic,1249.0,910.14,3.38
+SKU-0073,Organic Series 3,Grocery & Staples,Organic,369.0,244.87,4.19
+SKU-0074,Organic Series 4,Grocery & Staples,Organic,719.0,491.15,2.3
+SKU-0075,Organic Series 5,Grocery & Staples,Organic,1059.0,799.67,1.43

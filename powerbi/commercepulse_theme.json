@@ -1,0 +1,65 @@
+{
+  "name": "CommercePulse 360 Executive Light",
+  "dataColors": [
+    "#1D4ED8",
+    "#0F766E",
+    "#D97706",
+    "#64748B",
+    "#C81E1E",
+    "#7C3AED",
+    "#0284C7",
+    "#475569"
+  ],
+  "background": "#F6F7F9",
+  "foreground": "#0F172A",
+  "tableAccent": "#1D4ED8",
+  "good": "#107C41",
+  "neutral": "#D97706",
+  "bad": "#C81E1E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#0F172A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 22,
+      "color": "#0F172A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#334155"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

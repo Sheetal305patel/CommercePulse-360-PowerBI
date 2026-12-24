@@ -1,0 +1,285 @@
+// =====================================================================
+// CommercePulse 360 | Production DAX Measure Library
+// Place all measures inside a dedicated `_Measures` table grouped by
+// Display Folders: 01_Core, 02_Time_Intelligence, 03_KPI_Movement,
+// 04_Customer, 05_Operations_SLA, 06_UX_Dynamic.
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// Folder: 01_Core
+// ---------------------------------------------------------------------
+
+Total Orders =
+CALCULATE(
+    DISTINCTCOUNT( Fact_OrderItems[order_id] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Total Units Sold =
+CALCULATE(
+    SUM( Fact_OrderItems[quantity] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Gross Sales =
+CALCULATE(
+    SUM( Fact_OrderItems[gross_sales] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Total Discount =
+CALCULATE(
+    SUM( Fact_OrderItems[discount_amount] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Discount Rate % =
+DIVIDE( [Total Discount], [Gross Sales] )
+
+Net Sales =
+CALCULATE(
+    SUM( Fact_OrderItems[net_sales] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Total COGS =
+CALCULATE(
+    SUM( Fact_OrderItems[cogs] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Total Freight Cost =
+CALCULATE(
+    SUM( Fact_OrderItems[freight_cost] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+Total Refunds =
+CALCULATE(
+    SUM( Fact_OrderItems[refund_amount] ),
+    Fact_OrderItems[order_status] = "Delivered"
+)
+
+Revenue After Refunds =
+[Net Sales] - [Total Refunds]
+
+Gross Profit =
+[Net Sales] - [Total COGS] - [Total Refunds]
+
+Gross Margin % =
+DIVIDE( [Gross Profit], [Net Sales] )
+
+AOV =
+DIVIDE( [Net Sales], [Total Orders] )
+
+Freight % of Net Sales =
+DIVIDE( [Total Freight Cost], [Net Sales] )
+
+// Activates the INACTIVE ShipDate -> Dim_Date[Date] relationship!
+Shipped Net Sales =
+CALCULATE(
+    [Net Sales],
+    USERELATIONSHIP( Fact_OrderItems[ship_date], Dim_Date[Date] )
+)
+
+// ---------------------------------------------------------------------
+// Folder: 02_Time_Intelligence
+// ---------------------------------------------------------------------
+
+Net Sales LY =
+CALCULATE(
+    [Net Sales],
+    SAMEPERIODLASTYEAR( Dim_Date[Date] )
+)
+
+Net Sales YoY Variance =
+[Net Sales] - [Net Sales LY]
+
+Net Sales YoY % =
+VAR CurrentVal = [Net Sales]
+VAR PriorVal   = [Net Sales LY]
+RETURN
+    DIVIDE( CurrentVal - PriorVal, PriorVal )
+
+Net Sales PM =
+CALCULATE(
+    [Net Sales],
+    DATEADD( Dim_Date[Date], -1, MONTH )
+)
+
+Net Sales MoM % =
+VAR CurrentVal = [Net Sales]
+VAR PriorVal   = [Net Sales PM]
+RETURN
+    DIVIDE( CurrentVal - PriorVal, PriorVal )
+
+Net Sales YTD =
+TOTALYTD( [Net Sales], Dim_Date[Date] )
+
+Net Sales MTD =
+TOTALMTD( [Net Sales], Dim_Date[Date] )
+
+Rolling 3M Net Sales =
+CALCULATE(
+    [Net Sales],
+    DATESINPERIOD(
+        Dim_Date[Date],
+        MAX( Dim_Date[Date] ),
+        -3,
+        MONTH
+    )
+)
+
+Gross Margin % LY =
+CALCULATE(
+    [Gross Margin %],
+    SAMEPERIODLASTYEAR( Dim_Date[Date] )
+)
+
+Gross Margin bps YoY =
+( [Gross Margin %] - [Gross Margin % LY] ) * 10000
+
+// ---------------------------------------------------------------------
+// Folder: 03_KPI_Movement (Targets, Variance, Drivers, Contribution)
+// ---------------------------------------------------------------------
+
+Target Revenue =
+SUM( Fact_Targets[TargetRevenue] )
+
+Target Variance =
+[Net Sales] - [Target Revenue]
+
+Target Achievement % =
+DIVIDE( [Net Sales], [Target Revenue] )
+
+Category % of Total Sales =
+DIVIDE(
+    [Net Sales],
+    CALCULATE( [Net Sales], REMOVEFILTERS( Dim_Product[category] ) )
+)
+
+Category Sales Rank =
+RANKX(
+    ALLSELECTED( Dim_Product[category] ),
+    [Net Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+// Price vs Volume Decomposition (Classic Business Analyst interview winner!)
+Avg Net Price per Unit =
+DIVIDE( [Net Sales], [Total Units Sold] )
+
+Avg Net Price per Unit LY =
+CALCULATE( [Avg Net Price per Unit], SAMEPERIODLASTYEAR( Dim_Date[Date] ) )
+
+Units Sold LY =
+CALCULATE( [Total Units Sold], SAMEPERIODLASTYEAR( Dim_Date[Date] ) )
+
+Volume Impact YoY =
+( [Total Units Sold] - [Units Sold LY] ) * [Avg Net Price per Unit LY]
+
+Price Impact YoY =
+( [Avg Net Price per Unit] - [Avg Net Price per Unit LY] ) * [Total Units Sold]
+
+// ---------------------------------------------------------------------
+// Folder: 04_Customer & Marketing Efficiency
+// ---------------------------------------------------------------------
+
+Active Customers =
+CALCULATE(
+    DISTINCTCOUNT( Fact_OrderItems[customer_id] ),
+    Fact_OrderItems[order_status] <> "Cancelled"
+)
+
+New Customers =
+VAR PeriodStart = MIN( Dim_Date[Date] )
+VAR PeriodEnd   = MAX( Dim_Date[Date] )
+RETURN
+    CALCULATE(
+        DISTINCTCOUNT( Fact_OrderItems[customer_id] ),
+        Fact_OrderItems[order_status] <> "Cancelled",
+        FILTER(
+            VALUES( Dim_Customer[customer_id] ),
+            VAR FirstOrder =
+                CALCULATE(
+                    MIN( Fact_OrderItems[order_date] ),
+                    REMOVEFILTERS( Dim_Date )
+                )
+            RETURN FirstOrder >= PeriodStart && FirstOrder <= PeriodEnd
+        )
+    )
+
+Repeat Customer % =
+DIVIDE( [Active Customers] - [New Customers], [Active Customers] )
+
+Total Marketing Spend =
+SUM( Fact_MarketingSpend[Marketing_Spend] )
+
+ROAS =
+DIVIDE( [Net Sales], [Total Marketing Spend] )
+
+CAC =
+DIVIDE( [Total Marketing Spend], [New Customers] )
+
+// ---------------------------------------------------------------------
+// Folder: 05_Operations_SLA
+// ---------------------------------------------------------------------
+
+Delivered Items =
+CALCULATE(
+    COUNTROWS( Fact_OrderItems ),
+    Fact_OrderItems[order_status] = "Delivered"
+)
+
+On-Time Delivered Items =
+CALCULATE(
+    COUNTROWS( Fact_OrderItems ),
+    Fact_OrderItems[order_status] = "Delivered",
+    Fact_OrderItems[is_on_time] = 1
+)
+
+On-Time Delivery SLA % =
+DIVIDE( [On-Time Delivered Items], [Delivered Items] )
+
+Returned Items =
+CALCULATE(
+    COUNTROWS( Fact_OrderItems ),
+    Fact_OrderItems[order_status] = "Delivered",
+    Fact_OrderItems[is_returned] = 1
+)
+
+Return Rate % =
+DIVIDE( [Returned Items], [Delivered Items] )
+
+// ---------------------------------------------------------------------
+// Folder: 06_UX_Dynamic
+// ---------------------------------------------------------------------
+
+KPI YoY Arrow =
+VAR Growth = [Net Sales YoY %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK( Growth ), "—",
+        Growth > 0, "▲ " & FORMAT( Growth, "+0.0%;-0.0%" ) & " YoY",
+        Growth < 0, "▼ " & FORMAT( Growth, "+0.0%;-0.0%" ) & " YoY",
+        "■ 0.0% YoY"
+    )
+
+KPI Target Color =
+VAR Ach = [Target Achievement %]
+RETURN
+    SWITCH(
+        TRUE(),
+        Ach >= 1.00, "#107C41", // Green - Met/Beat Target
+        Ach >= 0.92, "#D97706", // Amber - Watchlist
+        "#C81E1E"               // Red - Below Target
+    )
+
+Dynamic Detail Title =
+VAR SelectedCat = SELECTEDVALUE( Dim_Product[category], "All Categories" )
+VAR SelectedReg = SELECTEDVALUE( Dim_Region[Region], "All Regions" )
+RETURN
+    "Root-Cause Detail: " & SelectedCat & " | " & SelectedReg
